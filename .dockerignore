@@ -1,0 +1,10 @@
+.git
+.gitignore
+Dockerfile
+.dockerignore
+render.yaml
+README.md
+node_client.py
+*.log
+/tmp
+/bin

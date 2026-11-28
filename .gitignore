@@ -1,0 +1,14 @@
+# build output
+/shopify_checker
+/bin/
+
+# local env + secrets
+.env
+.env.*
+
+# logs / dumps
+*.log
+*.out
+
+# macos
+.DS_Store
