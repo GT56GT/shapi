@@ -1,23 +1,24 @@
 # =============================================================================
 # Render Blueprint — Shopify / Multi-gateway Checker API
-# Deploy: push this repo to GitHub/GitLab, then Render Dashboard -> New ->
-#         Blueprint -> select repo. Render reads this file and provisions it.
+# Live service: shapi (srv-dc5cekc9v7es73a212c0)
+#               https://shapi-of75.onrender.com
+# Deploy: push to main. autoDeployTrigger handles the rest.
 # =============================================================================
 
 services:
   - type: web
     name: shapi
     runtime: docker
-    plan: free
+    # 0.1 CPU / 512 MB (free) cannot hold a 600-goroutine pool. 1c-2g is the floor.
+    plan: 1c-2g
     region: oregon
+    branch: main
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health
     autoDeployTrigger: commit
-    # The checker fans out 2000 goroutines; a long drag on the batch endpoint
-    # should be allowed to drain rather than be cut mid-response.
+    # Batch requests run long; let them drain instead of being cut mid-response.
     maxShutdownDelaySeconds: 30
     envVars:
-      # Binary falls back to 8081 when PORT is absent; Render supplies PORT.
       - key: TZ
         value: UTC
